@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carlos Beperet · Rutas y Montaña</title>
+  <meta name="description" content="Recursos prácticos sobre rutas de montaña, refugios y seguridad en media montaña. Web de Carlos Beperet, bombero y guía titulado de media montaña." />
+  <style>
+    :root {
+      --primary: #16a34a;
+      --bg: #020617;
+      --bg-light: #020c1b;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(2, 6, 23, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #1f2937;
+    }
+
+    .nav {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 2rem 1rem 3rem;
+    }
+
+    section {
+      padding: 3rem 0;
+      border-bottom: 1px solid #0b1120;
+    }
+
+    #inicio {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr);
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: 2.4rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-subtitle {
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: #020c1b;
+      border: 1px solid #16a34a;
+      color: var(--muted);
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      padding: 0.6rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background 0.2s, color 0.2s, transform 0.1s;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid #374151;
+      color: var(--text);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 1.75rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top left, #0f172a, #020617);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      border: 1px solid #1f2937;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.7);
+    }
+
+    .hero-card-title {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-card-main {
+      font-size: 1.1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .hero-card-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    h2.section-title {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-grid,
+    .recursos-grid,
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr);
+      gap: 2rem;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid #1f2937;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--bg-light);
+      border-radius: 0.9rem;
+      padding: 1rem 1.2rem;
+      border: 1px solid #1f2937;
+      margin-bottom: 0.9rem;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .card-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    ul {
+      padding-left: 1.1rem;
+      margin-top: 0.4rem;
+      font-size: 0.9rem;
+    }
+
+    li {
+      margin-bottom: 0.25rem;
+    }
+
+    form {
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    label {
+      font-size: 0.85rem;
+      margin-bottom: 0.2rem;
+      display: block;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      background: #020617;
+      border: 1px solid #1f2937;
+      border-radius: 0.6rem;
+      padding: 0.6rem 0.75rem;
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: 1px solid var(--primary);
+      border-color: var(--primary);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    footer {
+      border-top: 1px solid #0b1120;
+      padding: 1.2rem 1rem 2rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .social {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 0.4rem;
+    }
+
+    .social a {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .social a:hover {
+      color: var(--accent);
+    }
+
+    @media (max-width: 768px) {
+      #inicio,
+      .about-grid,
+      .recursos-grid,
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      main {
+        padding-top: 1.5rem;
+      }
+
+      section {
+        padding: 2.5rem 0;
+      }
+
+      .hero-title {
+        font-size: 2rem;
+      }
+
+      .nav-links {
+        gap: 0.7rem;
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <div class="nav-logo">CARLOS BEPERET</div>
+      <div class="nav-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#recursos">Recursos</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- INICIO -->
+    <section id="inicio">
+      <div>
+        <div class="hero-badge">
+          <span>Rutas de montaña · Refugios · Seguridad</span>
+        </div>
+        <h1 class="hero-title">Carlos Beperet</h1>
+        <p class="hero-subtitle">
+          Bombero y guía titulado de media montaña. Información práctica para planificar rutas y conocer mejor el terreno.
+        </p>
+        <p>
+          En esta página encontrarás recursos sobre rutas de montaña, refugios y consejos de seguridad para moverte por la montaña
+          con más calma y criterio. Todo basado en experiencia real sobre el terreno.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#recursos" class="btn-primary">Ver recursos</a>
+          <a href="#contacto" class="btn-secondary">Contactar conmigo</a>
+        </div>
+
+        <div class="hero-meta">
+          <span>⛰ Media montaña</span>
+          <span>🚒 Bombero en activo</span>
+          <span>🎓 Guía de media montaña titulado</span>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <div class="hero-card-title">Qué vas a encontrar</div>
+        <div class="hero-card-main">Rutas, refugios y seguridad</div>
+        <div class="hero-card-note">
+          Ideas de rutas, información de refugios y recursos para preparar mejor tus salidas.
+          No es una agencia ni un sistema de reservas, es un punto de partida para organizarte.
+        </div>
+      </aside>
+    </section>
+
+    <!-- RECURSOS -->
+    <section id="recursos">
+      <h2 class="section-title">Recursos de montaña</h2>
+      <p class="section-subtitle">
+        Una selección de recursos sobre rutas de montaña, refugios y planificación básica.
+        Puedes usarlos como guía inicial antes de profundizar en mapas, tracks o reseñas específicas.[web:46][web:49]
+      </p>
+
+      <div class="recursos-grid">
+        <div>
+          <div class="card">
+            <div class="card-title">Rutas de montaña</div>
+            <div class="card-meta">Ideas y criterios básicos</div>
+            <p>
+              Aquí puedes listar o enlazar algunas rutas recomendadas (por zonas, niveles, duración, etc.)
+              y explicar qué información consideras imprescindible antes de salir.
+            </p>
+            <ul>
+              <li>Tipo de terreno, desnivel y tiempo aproximado.</li>
+              <li>Época del año recomendada y riesgos habituales.</li>
+              <li>Puntos de escape y alternativas más cortas.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Información sobre refugios</div>
+            <div class="card-meta">Refugios, vivacs y puntos seguros</div>
+            <p>
+              Espacio para hablar de refugios que conoces, cómo comprobar si están guardados o no,
+              y qué mínimos debería llevar una persona aunque vaya a un refugio.
+            </p>
+            <ul>
+              <li>Cómo localizar refugios en mapas y webs oficiales.[web:46]</li>
+              <li>Qué preguntar siempre: accesos, agua, reservas, horarios.</li>
+              <li>Diferencias entre refugio guardado, libre y zona de vivac.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Material básico</div>
+            <div class="card-meta">Para media montaña</div>
+            <p>
+              Lista rápida de material mínimo para media montaña según estación:
+              calzado, capas, frontal, botiquín, alimentación, etc.
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card-title">Seguridad y prevención</div>
+            <div class="card-meta">Mirada desde bombero y guía</div>
+            <p>
+              Consejos sencillos para reducir sustos: cómo avisar a alguien de tu ruta, cuándo darse la vuelta,
+              qué hacer si cambia el tiempo o si alguien del grupo no va bien.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Cómo puedo ayudarte</div>
+            <p>
+              Si quieres, aquí puedes explicar de forma sencilla qué tipo de ayuda ofreces:
+              asesoramiento básico para preparar rutas, resolver dudas sobre refugios o revisar
+              planes de salida para grupos.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Próximos contenidos</div>
+            <p>
+              Ideas de lo que te gustaría ir subiendo: fichas de rutas, fichas de refugios, PDFs descargables,
+              mapas comentados, etc.[web:46][web:55]
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE MÍ -->
+    <section id="sobre-mi">
+      <h2 class="section-title">Sobre mí</h2>
+      <p class="section-subtitle">
+        Soy Carlos Beperet, bombero y guía titulado de media montaña. Combino la experiencia operativa
+        con la parte más disfrutona de estar en el monte.
+      </p>
+
+      <div class="about-grid">
+        <div>
+          <p>
+            La montaña forma parte de mi día a día, tanto a nivel profesional como personal.
+            Esta web nace con una idea sencilla: compartir información clara y directa
+            para que más gente pueda disfrutar de rutas de montaña con seguridad y respeto al entorno.
+          </p>
+          <p>
+            No sustituyo a los partes oficiales, ni a la formación, ni a la contratación de un guía para
+            actividades técnicas, pero sí puedo ayudarte a mirar una salida con ojos más críticos
+            y a organizar mejor tus planes.
+          </p>
+          <div class="tag-list">
+            <span class="tag">Bombero</span>
+            <span class="tag">Guía media montaña</span>
+            <span class="tag">Seguridad</span>
+            <span class="tag">Planificación de rutas</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card-title">Formación</div>
+            <div class="card-meta">Guía de media montaña · Otros cursos</div>
+            <p>
+              Titulación oficial en guía de media montaña y formación continua en seguridad, rescate
+              y gestión del riesgo en entorno natural.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Experiencia</div>
+            <div class="card-meta">Bombero y actividad en montaña</div>
+            <p>
+              Experiencia en intervenciones y prevención, además de muchas horas de monte, rutas
+              y acompañamiento a grupos en media montaña.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Cómo trabajo</div>
+            <p>
+              Lenguaje sencillo, foco en la seguridad y en que la información sea realmente útil
+              para quien está preparando una salida.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto">
+      <h2 class="section-title">Contacto</h2>
+      <p class="section-subtitle">
+        Si quieres comentar una ruta, preguntar por refugios o proponer una colaboración,
+        puedes escribir a través del formulario o al correo directo.
+      </p>
+
+      <div class="contact-grid">
+        <div>
+          <form>
+            <div>
+              <label for="nombre">Nombre</label>
+              <input id="nombre" type="text" placeholder="Tu nombre" />
+            </div>
+            <div>
+              <label for="email">Correo electrónico</label>
+              <input id="email" type="email" placeholder="tucorreo@email.com" />
+            </div>
+            <div>
+              <label for="mensaje">Mensaje</label>
+              <textarea id="mensaje" placeholder="Cuéntame qué necesitas o qué ruta tienes en mente."></textarea>
+            </div>
+            <button type="submit" class="btn-primary">Enviar mensaje</button>
+          </form>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card-title">Correo</div>
+            <p>tu-correo@ejemplo.com</p>
+          </div>
+          <div class="card">
+            <div class="card-title">Redes</div>
+            <p>
+              Aquí puedes añadir enlaces a redes donde compartas contenido de montaña
+              (Instagram, Strava, Wikiloc, etc.).
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-title">Notas importantes</div>
+            <p>
+              Puedes añadir aquí un pequeño aviso legal: la montaña siempre implica riesgo
+              y cada persona es responsable de sus decisiones sobre el terreno.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>© <span id="year"></span> Carlos Beperet. Todos los derechos reservados.</div>
+    <div class="social">
+      <a href="#inicio">Inicio</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+
